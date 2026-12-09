@@ -6,17 +6,17 @@ compatibility_flags = ["nodejs_compat"]
 # ===== KV Namespaces =====
 [[kv_namespaces]]
 binding = "RULES_KV"
-id = ""           
+id = "dbda0ce501274a60afa22f50a62e05ff"           
 preview_id = ""   
 
 [[kv_namespaces]]
 binding = "TI_KV"
-id = ""
+id = "c31ddada0661446087375e38d25af5aa"
 preview_id = ""
 
 [[kv_namespaces]]
 binding = "FINDINGS_KV"
-id = ""
+id = "bc867800cc9b4472b4a742e186325cbf"
 preview_id = ""
 
 # ===== Durable Objects =====
