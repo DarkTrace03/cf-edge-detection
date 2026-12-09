@@ -1,0 +1,24 @@
+{
+  "name": "cf-edge-detection",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "sync:rules": "tsx scripts/sync-rules.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "cf:logs": "wrangler tail",
+    "cf:kv:list": "wrangler kv key list --binding=RULES_KV"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.4.31",
+    "@cloudflare/workers-types": "^4.20241205.0",
+    "dotenv": "^16.4.5",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^1.5.3",
+    "wrangler": "^3.80.0"
+  }
+}

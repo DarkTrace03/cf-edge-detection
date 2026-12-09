@@ -1,0 +1,58 @@
+name = "cf-edge-detection"
+main = "src/index.ts"
+compatibility_date = "2024-12-08"
+compatibility_flags = ["nodejs_compat"]
+
+# ===== KV Namespaces =====
+[[kv_namespaces]]
+binding = "RULES_KV"
+id = ""           
+preview_id = ""   
+
+[[kv_namespaces]]
+binding = "TI_KV"
+id = ""
+preview_id = ""
+
+[[kv_namespaces]]
+binding = "FINDINGS_KV"
+id = ""
+preview_id = ""
+
+# ===== Durable Objects =====
+[[durable_objects.bindings]]
+name = "DEDUP_DO"
+class_name = "DedupDO"
+
+[[durable_objects.bindings]]
+name = "BASELINE_DO"
+class_name = "BaselineDO"
+
+[[durable_objects.bindings]]
+name = "ENTITY_DO"
+class_name = "EntityDO"
+
+[[durable_objects.migrations]]
+tag = "v1"
+new_classes = ["DedupDO", "BaselineDO", "EntityDO"]
+
+# ===== Analytics Engine =====
+[[analytics_engine.datasets]]
+binding = "ANALYTICS"
+dataset = "detection_events"
+
+# ===== Cron Trigger (every 5 minutes) =====
+[triggers]
+crons = ["*/5 * * * *"]
+
+# ===== Secrets (set qua: wrangler secret put <NAME>) =====
+# CF_API_TOKEN       - Cloudflare API token (Zone > Analytics > Read)
+# CF_ACCOUNT_ID      - Cloudflare Account ID
+# CF_GRAPHQL_ENDPOINT - https://api.cloudflare.com/client/v4/graphql
+# AI_GATEWAY_ENDPOINT - optional: Workers AI via AI Gateway
+# ZONE_TAG           - Cloudflare zone tag
+
+# ===== Observability =====
+[observability]
+enabled = true
+head_sampling_rate = 1.0

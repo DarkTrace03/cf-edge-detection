@@ -1,0 +1,77 @@
+[
+  {
+    "id": "DC-1",
+    "name": "Exploit via WAF",
+    "technique_id": "T1190",
+    "tactic": "Initial Access",
+    "severity": "high",
+    "logic": { "type": "jq_filter", "filter": ".wafAction == \"block\" && (.wafRuleMessage | test(\"(?i)SQL|XSS|RCE|Command Injection|Code Execution|LFI|RFI|Path Traversal\"))" },
+    "enabled": true
+  },
+  {
+    "id": "DC-2",
+    "name": "Auth Brute Force",
+    "technique_id": "T1110.001",
+    "tactic": "Credential Access",
+    "severity": "high",
+    "logic": { "type": "jq_filter", "filter": "(.clientRequestPath == \"/login\" or .clientRequestPath == \"/admin\" or .clientRequestPath == \"/wp-login.php\" or .clientRequestPath == \"/api/login\" or .clientRequestPath | test(\"(?i)/(login|signin|auth|wp-admin)\")) and .edgeResponseStatus >= 400 and .edgeResponseStatus < 500" },
+    "enabled": true
+  },
+  {
+    "id": "DC-3",
+    "name": "Recon / Secret Scan",
+    "technique_id": "T1005",
+    "tactic": "Discovery",
+    "severity": "medium",
+    "logic": { "type": "jq_filter", "filter": ".clientRequestPath | test(\"(?i)\.(env|git/config|git/HEAD|ssh/id_rsa|aws/credentials|docker/config|kube/config|phpinfo|server-status|actuator/env|\.well-known/security\.txt|backup\.(sql|zip|tar\.gz))($|[?/])\")" },
+    "enabled": true
+  },
+  {
+    "id": "DC-P1",
+    "name": "TTFB Anomaly",
+    "technique_id": "T1498",
+    "tactic": "Impact",
+    "severity": "medium",
+    "logic": { "type": "statistical", "metric": "edgeTimeToFirstByteMsP99", "baseline_key": "ttfb_p99", "sigma": 3 },
+    "enabled": true,
+    "metric_field": "edgeTimeToFirstByteMsP99",
+    "baseline_metric": "ttfb_p99",
+    "threshold_multiplier": 3
+  },
+  {
+    "id": "DC-P2",
+    "name": "Large Response",
+    "technique_id": "T1041",
+    "tactic": "Exfiltration",
+    "severity": "medium",
+    "logic": { "type": "statistical", "metric": "edgeResponseBytesP99", "baseline_key": "resp_bytes_p99", "sigma": 3 },
+    "enabled": true,
+    "metric_field": "edgeResponseBytesP99",
+    "baseline_metric": "resp_bytes_p99",
+    "threshold_multiplier": 3
+  },
+  {
+    "id": "DC-P3",
+    "name": "Origin Latency",
+    "technique_id": "T1498",
+    "tactic": "Impact",
+    "severity": "medium",
+    "logic": { "type": "statistical", "metric": "originResponseDurationMsP99", "baseline_key": "origin_latency_p99", "sigma": 3 },
+    "enabled": true,
+    "metric_field": "originResponseDurationMsP99",
+    "baseline_metric": "origin_latency_p99",
+    "threshold_multiplier": 3
+  },
+  {
+    "id": "DC-P4",
+    "name": "DNS Latency",
+    "technique_id": "T1498",
+    "tactic": "Impact",
+    "severity": "low",
+    "logic": { "type": "statistical", "metric": "edgeDnsResponseTimeMsP99", "baseline_key": "dns_latency_p99", "sigma": 3 },
+    "enabled": true,
+    "metric_field": "edgeDnsResponseTimeMsP99",
+    "baseline_metric": "dns_latency_p99",
+    "threshold_multiplier": 3
+  }
+]
