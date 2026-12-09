@@ -32,14 +32,19 @@ class_name = "BaselineDO"
 name = "ENTITY_DO"
 class_name = "EntityDO"
 
-[[durable_objects.migrations]]
+#[[durable_objects.migrations]]
+#tag = "v1"
+#new_classes = ["DedupDO", "BaselineDO", "EntityDO"]
+
+[[migrations]]
 tag = "v1"
 new_classes = ["DedupDO", "BaselineDO", "EntityDO"]
 
 # ===== Analytics Engine =====
-[[analytics_engine.datasets]]
+[[analytics_engine_datasets]]
 binding = "ANALYTICS"
 dataset = "detection_events"
+
 
 # ===== Cron Trigger (every 5 minutes) =====
 [triggers]
